@@ -1,15 +1,14 @@
 {% extends "base.html" %}
-
 {% block content %}
-<section class="card">
-  <h1>flask-notes-app</h1>
-  <p>Your Flask project is up and running.</p>
-  <h2>Installed apps</h2>
-  <ul>
-    {% for app_path in apps %}
-    <li><code>{{ app_path }}</code></li>
-    {% endfor %}
-  </ul>
-  <p class="muted">Edit <code>apps/main/views.py</code> to change this page.</p>
-</section>
+    <section class="card">
+        <h1>flask-notes-app</h1>
+        <p>Your Flask project is up and running.</p>
+        <h2>Installed apps</h2>
+        <ul>
+            {% for app_path in apps %}
+                <li><code>{{ app_path }}</code></li>
+            {% endfor %}
+        </ul>
+        <p class="muted">Edit <code>apps/main/views.py</code> to change this page.</p>
+    </section>
 {% endblock %}
