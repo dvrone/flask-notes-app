@@ -1,0 +1,8 @@
+Flask
+python-dotenv
+gunicorn
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Login
+Flask-WTF
+Flask-Admin>=2.0

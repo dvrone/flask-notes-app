@@ -1,0 +1,15 @@
+{
+  "flaskforge": "0.1.3",
+  "project": "flask-notes-app",
+  "extensions": [
+    "sqlalchemy",
+    "migrate",
+    "login",
+    "wtf",
+    "admin"
+  ],
+  "apps": [
+    "apps.main",
+    "apps.accounts"
+  ]
+}
