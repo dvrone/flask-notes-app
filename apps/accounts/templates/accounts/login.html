@@ -1,14 +1,41 @@
 {% extends "base.html" %}
 {% block title %}Log in{% endblock %}
 {% block content %}
-    <section class="card">
-        <h1>Log in</h1>
-        <form method="post" class="stack">
-            {% include "accounts/_csrf.html" %}
-            <input type="email" name="email" placeholder="Email" required autofocus>
-            <input type="password" name="password" placeholder="Password" required>
-            <button type="submit">Log in</button>
-        </form>
-        <p class="muted">No account? <a href="{{ url_for('accounts.register') }}">Register</a></p>
-    </section>
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+            <h2 class="text-center mb-4">Log in</h2>
+            <form method="post" action="{{ url_for('accounts.login') }}">
+                {% include "accounts/_csrf.html" %}
+                <div class="input-group mb-3">
+                    <span class="input-group-text">
+                        <i class="bi bi-at"></i>
+                    </span>
+                    <input type="email"
+                           class="form-control form-control-lg"
+                           name="email"
+                           id="email"
+                           placeholder="Email address"
+                           autocomplete="email"
+                           required>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">
+                        <i class="bi bi-lock-fill"></i>
+                    </span>
+                    <input type="password"
+                           class="form-control form-control-lg"
+                           name="password"
+                           id="password"
+                           placeholder="Password"
+                           autocomplete="current-password"
+                           required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Log in</button>
+            </form>
+            <p class="text-center mt-3 mb-0">
+                Don't have an account?
+                <a href="{{ url_for('accounts.register') }}">Register</a>
+            </p>
+        </div>
+    </div>
 {% endblock %}

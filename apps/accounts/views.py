@@ -30,38 +30,33 @@ def _find_user(email):
 
 @bp.route("/register", methods=["GET", "POST"])
 def register():
+    if current_user.is_authenticated:
+        return redirect(url_for("main.index"))
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
-        error = None
-        if "@" not in email:
-            error = "Enter a valid email address."
-        elif len(password) < 8:
-            error = "Password must be at least 8 characters."
-        elif _find_user(email):
-            error = "This email is already registered."
-        if error:
-            flash(error, "error")
-        else:
-            user = User(email=email)
-            user.set_password(password)
-            db.session.add(user)
-            db.session.commit()
-            login_user(user)
-            flash("Welcome! Your account has been created.", "success")
-            return redirect(_safe_next(request.args.get("next")))
+        user = User(email=email)
+        user.set_password(password)
+        db.session.add(user)
+        db.session.commit()
+        login_user(user)
+        flash("Welcome! Your account has been created.", "success")
+        return redirect(_safe_next(request.args.get("next")))
     return render_template("accounts/register.html")
 
 
 @bp.route("/login", methods=["GET", "POST"])
 def login():
+    if current_user.is_authenticated:
+        return redirect(url_for("main.index"))
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         user = _find_user(email)
         if user and user.check_password(request.form.get("password", "")):
             login_user(user)
+            flash("Welcome back!", "success")
             return redirect(_safe_next(request.args.get("next")))
-        flash("Invalid email or password.", "error")
+        flash("Invalid email or password.", "danger")
     return render_template("accounts/login.html")
 
 
