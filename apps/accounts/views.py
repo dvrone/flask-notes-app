@@ -5,18 +5,27 @@ from core.extensions import db
 
 from .models import User
 
-bp = Blueprint("accounts", __name__, url_prefix="/accounts", template_folder="templates")
+bp = Blueprint(
+    "accounts", __name__, url_prefix="/accounts", template_folder="templates"
+)
 
 
 def _safe_next(target):
     """Only follow relative redirects (prevents open-redirect attacks)."""
-    if target and target.startswith("/") and not target.startswith("//") and "\\" not in target:
+    if (
+        target
+        and target.startswith("/")
+        and not target.startswith("//")
+        and "\\" not in target
+    ):
         return target
     return "/"
 
 
 def _find_user(email):
-    return db.session.execute(db.select(User).filter_by(email=email)).scalar_one_or_none()
+    return db.session.execute(
+        db.select(User).filter_by(email=email)
+    ).scalar_one_or_none()
 
 
 @bp.route("/register", methods=["GET", "POST"])

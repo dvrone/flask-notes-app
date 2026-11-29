@@ -1,4 +1,5 @@
 """Application factory."""
+
 import importlib
 import importlib.util
 

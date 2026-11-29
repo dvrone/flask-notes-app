@@ -6,13 +6,15 @@ They live here (not inside create_app) so any module can do
 `python manage.py add <extension>` inserts code at the `# forge:` markers below -
 please keep those comments.
 """
-from flask_sqlalchemy import SQLAlchemy
-from flask_migrate import Migrate
-from flask_login import LoginManager
-from flask_wtf.csrf import CSRFProtect
+
 from flask_admin import Admin
+from flask_login import LoginManager
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
+from flask_wtf.csrf import CSRFProtect
 
 from .admin_views import SecureAdminIndexView
+
 # forge:imports
 
 

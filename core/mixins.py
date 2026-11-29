@@ -1,4 +1,5 @@
 """Reusable model mixins."""
+
 from datetime import datetime, timezone
 
 from .extensions import db

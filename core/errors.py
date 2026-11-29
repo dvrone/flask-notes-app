@@ -1,4 +1,5 @@
 """Error handlers: JSON for API clients, HTML for browsers."""
+
 from flask import jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
 

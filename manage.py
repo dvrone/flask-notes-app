@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """Command-line utility for flask-notes-app (powered by flaskforge)."""
+
 import sys
 
 
