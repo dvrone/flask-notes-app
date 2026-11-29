@@ -23,7 +23,7 @@
                 </li>
                 {% if current_user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="{{ url_for('notes.index') }}">
                             <i class="bi bi-journal-text me-1"></i>
                             My Notes
                         </a>

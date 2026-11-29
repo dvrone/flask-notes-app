@@ -35,6 +35,9 @@ def register():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
+        if _find_user(email):
+            flash("Email is already registered.", "danger")
+            return render_template("accounts/register.html")
         user = User(email=email)
         user.set_password(password)
         db.session.add(user)

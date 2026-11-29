@@ -21,6 +21,7 @@ class BaseConfig:
     INSTALLED_APPS = [
         "apps.main",
         "apps.accounts",
+        "apps.notes",
         # forge:apps
     ]
 

@@ -19,3 +19,14 @@ def app():
 @pytest.fixture()
 def client(app):
     return app.test_client()
+
+
+@pytest.fixture()
+def authenticated_client(client):
+    credentials = {
+        "email": "test@example.com",
+        "password": "test-password",
+    }
+
+    client.post("/accounts/register", data=credentials)
+    return client
