@@ -5,6 +5,7 @@ from core.mixins import TimestampMixin
 class Note(TimestampMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(120), nullable=False)
+    description = db.Column(db.String(255), nullable=True)
     content = db.Column(db.Text, nullable=False)
 
     user_id = db.Column(

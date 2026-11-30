@@ -8,6 +8,7 @@ class NoteForm(FlaskForm):
         "Title",
         validators=[DataRequired(), Length(max=120)],
     )
+    description = StringField("Description", validators=[Length(max=255)])
     content = TextAreaField(
         "Content",
         validators=[DataRequired()],

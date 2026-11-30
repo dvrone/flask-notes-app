@@ -48,6 +48,7 @@ def create():
     if form.validate_on_submit():
         note = Note(
             title=form.title.data,
+            description=form.description.data,
             content=form.content.data,
             user_id=current_user.id,
         )

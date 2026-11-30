@@ -57,16 +57,31 @@
     </div>
     <form method="post">
         {{ form.hidden_tag() }}
+        <!-- Title -->
         <div class="mb-3">
             {{ form.title.label(class="form-label") }}
             {{ form.title(
-                class="form-control form-control-lg",
-                placeholder="Enter note title"
+                class="form-control",
+                placeholder="Enter note title..."
             ) }}
             {% for error in form.title.errors %}
-                <div class="text-danger small">{{ error }}</div>
+                <div class="text-danger small mt-1">{{ error }}</div>
             {% endfor %}
         </div>
+        <!-- Description -->
+        <div class="mb-4">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(
+                class="form-control",
+                rows="3",
+                placeholder="Write a short description about your note..."
+            ) }}
+            {% for error in form.description.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+            <div class="form-text">Briefly describe what this note is about.</div>
+        </div>
+        <!-- Markdown Editor and Preview -->
         <div class="row g-4">
             <div class="col-12 col-lg-6">
                 <div class="d-flex justify-content-between mb-2">
@@ -95,6 +110,7 @@
                 </div>
             </div>
         </div>
+        <!-- Actions -->
         <div class="d-flex justify-content-between mt-4">
             <a href="{{ url_for('notes.index') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left me-1"></i>
@@ -165,9 +181,7 @@
 
             editor.addEventListener("input", () => {
                 clearTimeout(debounceTimer);
-
                 status.textContent = "Waiting...";
-
                 debounceTimer = setTimeout(updatePreview, 400);
             });
 
