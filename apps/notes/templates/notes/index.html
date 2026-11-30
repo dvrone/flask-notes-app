@@ -17,12 +17,20 @@
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 shadow-sm">
                         <div class="card-body">
-                            <h5 class="card-title">{{ note.title }}</h5>
+                            <h5 class="card-title">
+                                <a href="{{ url_for('notes.detail', note_id=note.id) }}"
+                                   class="text-decoration-none text-dark">{{ note.title }}</a>
+                            </h5>
                             <p class="card-text text-muted">{{ note.content | truncate(150) }}</p>
                         </div>
                         <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
                             <small class="text-muted">{{ note.created_at.strftime("%b %d, %Y") }}</small>
                             <div class="d-flex gap-2">
+                                <a href="{{ url_for('notes.detail', note_id=note.id) }}"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-eye"></i>
+                                    Read
+                                </a>
                                 <a href="{{ url_for('notes.edit', note_id=note.id) }}"
                                    class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-pencil"></i>

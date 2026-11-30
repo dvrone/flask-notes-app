@@ -21,6 +21,17 @@ def index():
     return render_template("notes/index.html", notes=notes)
 
 
+@bp.get("/<int:note_id>")
+@login_required
+def detail(note_id):
+    note = Note.query.filter_by(
+        id=note_id,
+        user_id=current_user.id,
+    ).first_or_404()
+
+    return render_template("notes/detail.html", note=note)
+
+
 @bp.route("/create", methods=["GET", "POST"])
 @login_required
 def create():
