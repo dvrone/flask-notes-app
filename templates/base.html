@@ -1,56 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="utf-8">
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}flask-notes-app{% endblock %}</title>
+        <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
               rel="stylesheet">
-        <!-- Bootstrap CDN -->
+        <!-- Bootstrap Icons -->
         <link rel="stylesheet"
               href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-        <link rel="stylesheet"
-              href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.3.8/journal/bootstrap.min.css"
-              integrity="sha512-Ylsu1JZm+ARmbxsN/6QcxZqmCnHG9sRWVjz8TEEHjspEwmFU2QT+VkQB9m2jZY203VpX37I/D7AdEsW9+Zurbw=="
-              crossorigin="anonymous"
-              referrerpolicy="no-referrer">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+              rel="stylesheet"
+              integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+              crossorigin="anonymous">
+        <!-- Custom Font -->
         <style>
-            body {
+            :root {
                 --bs-body-font-family: "Work Sans", sans-serif;
             }
         </style>
+        <!-- KaTeX CSS -->
         <link rel="stylesheet"
               href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
               crossorigin="anonymous">
+        <!-- KaTeX JavaScript -->
         <script defer
                 src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
                 crossorigin="anonymous"></script>
+        <!-- KaTeX Auto Render -->
         <script defer
                 src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
                 crossorigin="anonymous"
                 onload="renderMathInElement(document.body, {
-            delimiters: [
-                {left: '$$', right: '$$', display: true},
-                {left: '\\\\[', right: '\\\\]', display: true},
-                {left: '$', right: '$', display: false},
-                {left: '\\\\(', right: '\\\\)', display: false}
-            ],
-            throwOnError: false
-        });"></script>
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '\\\\[', right: '\\\\]', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\\\(', right: '\\\\)', display: false}
+                    ],
+                    throwOnError: false
+                });"></script>
+        <!-- Pygments Syntax Highlighting -->
         <link rel="stylesheet"
               href="{{ url_for('static', filename='css/pygments.css') }}">
+        <!-- Additional Head Content -->
         {% block head %}{% endblock %}
     </head>
     <body>
+        <!-- Navigation -->
         {% include "partials/_navbar.html" %}
         <main class="container my-5">
+            <!-- Flash Messages -->
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
                         <div class="alert alert-{{ category }} alert-dismissible fade show d-flex align-items-center"
-                             role="alert">
+                             role="alert"
+                             aria-live="polite">
                             {% if category == "success" %}
                                 <i class="bi bi-check-circle-fill me-2"></i>
                             {% elif category == "danger" %}
@@ -69,8 +79,14 @@
                     {% endfor %}
                 {% endif %}
             {% endwith %}
+            <!-- Page Content -->
             {% block content %}{% endblock %}
         </main>
+        <!-- Bootstrap JavaScript -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+                crossorigin="anonymous"></script>
+        <!-- Additional JavaScript -->
+        {% block scripts %}{% endblock %}
     </body>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </html>
