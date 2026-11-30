@@ -23,7 +23,7 @@
     </div>
     <div class="card shadow-sm">
         <div class="card-body p-4">
-            <div class="note-content" style="white-space: pre-wrap;">{{ note.content }}</div>
+            <div class="note-content">{{ rendered_content | safe }}</div>
         </div>
     </div>
 {% endblock %}

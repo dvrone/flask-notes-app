@@ -1,10 +1,12 @@
-from flask import Blueprint, flash, redirect, render_template, url_for
+from flask import (Blueprint, flash, jsonify, redirect, render_template,
+                   request, url_for)
 from flask_login import current_user, login_required
 
 from core.extensions import db
 
 from .forms import NoteForm
 from .models import Note
+from .services.markdown import render_markdown
 
 bp = Blueprint("notes", __name__, url_prefix="/notes", template_folder="templates")
 
@@ -29,7 +31,13 @@ def detail(note_id):
         user_id=current_user.id,
     ).first_or_404()
 
-    return render_template("notes/detail.html", note=note)
+    rendered_content = render_markdown(note.content)
+
+    return render_template(
+        "notes/detail.html",
+        note=note,
+        rendered_content=rendered_content,
+    )
 
 
 @bp.route("/create", methods=["GET", "POST"])
@@ -86,3 +94,20 @@ def delete(note_id):
 
     flash("Note deleted successfully.", "success")
     return redirect(url_for("notes.index"))
+
+
+@bp.post("/preview")
+@login_required
+def preview():
+    data = request.get_json(silent=True) or {}
+    content = data.get("content", "")
+
+    if not isinstance(content, str):
+        return jsonify({"error": "Invalid content"}), 400
+
+    if len(content) > 100_000:
+        return jsonify({"error": "Content is too long"}), 413
+
+    html = render_markdown(content)
+
+    return jsonify({"html": html})
