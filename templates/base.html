@@ -4,6 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}flask-notes-app{% endblock %}</title>
+        <!-- Theme initialisation (must run before CSS paints to avoid a flash) -->
+        <script>
+            (function () {
+                var theme = null;
+                try { theme = localStorage.getItem("theme"); } catch (e) {}
+                if (theme !== "dark" && theme !== "light") {
+                    theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+                document.documentElement.setAttribute("data-bs-theme", theme);
+            })();
+        </script>
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,15 +49,20 @@
                 onload="renderMathInElement(document.body, {
                     delimiters: [
                         {left: '$$', right: '$$', display: true},
-                        {left: '\\\\[', right: '\\\\]', display: true},
+                        {left: '\\[', right: '\\]', display: true},
                         {left: '$', right: '$', display: false},
-                        {left: '\\\\(', right: '\\\\)', display: false}
+                        {left: '\\(', right: '\\)', display: false}
                     ],
                     throwOnError: false
                 });"></script>
-        <!-- Pygments Syntax Highlighting -->
+        <!-- Pygments Syntax Highlighting (light) -->
         <link rel="stylesheet"
               href="{{ url_for('static', filename='css/pygments.css') }}">
+        <!-- Pygments Syntax Highlighting (dark overrides) -->
+        <link rel="stylesheet"
+              href="{{ url_for('static', filename='css/pygments-dark.css') }}">
+        <!-- Theme Switcher -->
+        <script defer src="{{ url_for('static', filename='js/theme.js') }}"></script>
         <!-- Additional Head Content -->
         {% block head %}{% endblock %}
     </head>
