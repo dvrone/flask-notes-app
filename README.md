@@ -4,47 +4,89 @@
 [![Flask](https://img.shields.io/badge/Flask-Framework-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
 [![FlaskForge](https://img.shields.io/badge/Scaffolded%20with-FlaskForge-8A2BE2)](https://github.com/dvrone/flaskforge)
+[![Tests](https://img.shields.io/badge/Tests-Pytest-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
 [![License](https://img.shields.io/badge/License-See%20LICENSE-lightgrey)](LICENSE)
 
-A lightweight and structured notes application built with **Flask** and scaffolded using [FlaskForge](https://github.com/dvrone/flaskforge), a CLI toolkit designed to simplify Flask application development.
+🌐 **Live Demo:** [notesweb.pythonanywhere.com](https://notesweb.pythonanywhere.com/)
 
-The application provides user authentication, personal note management, database integration, an administration panel, and automated testing.
+> [!NOTE]
+> The application is deployed on PythonAnywhere. Visit the live demo to explore the application.
 
-It also serves as a practical example of how FlaskForge can accelerate the initial setup of a Flask application while maintaining a clean and modular project structure.
+A feature-rich, modular notes application built with **Python and Flask**, scaffolded using [FlaskForge](https://github.com/dvrone/flaskforge) — a Django-like CLI toolkit for Flask application development.
+
+Flask Notes App provides a structured environment for managing personal notes, with user authentication, Markdown rendering, internationalization, and administrative functionality.
+
+The project demonstrates how FlaskForge can accelerate the development of real-world Flask applications by generating a maintainable architecture and integrating commonly used Flask extensions.
 
 ## Table of Contents
 
 - [Features](#features)
 - [Tech Stack](#tech-stack)
+- [Project Architecture](#project-architecture)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Configuration](#configuration)
 - [Database Migrations](#database-migrations)
 - [Running the Application](#running-the-application)
 - [Running Tests](#running-tests)
+- [Internationalization](#internationalization)
 - [Docker](#docker)
-- [Security Considerations](#security-considerations)
+- [Security](#security)
 - [Built with FlaskForge](#built-with-flaskforge)
 - [Contributing](#contributing)
 - [License](#license)
 
 ## Features
 
-- **User Authentication** — User registration, login, and logout.
-- **Notes Management** — Create, view, edit, and delete notes.
-- **Private Notes** — Each user can access only their own notes.
-- **Admin Panel** — Administrative interface powered by Flask-Admin.
-- **Form Validation** — Server-side form validation using Flask-WTF.
-- **CSRF Protection** — Protection against Cross-Site Request Forgery.
-- **Database Integration** — SQLite database with SQLAlchemy ORM.
-- **Database Migrations** — Schema versioning and migration management.
-- **Automated Testing** — Application tests powered by Pytest.
+### Authentication & User Management
+
+- User registration and authentication.
+- Login and logout functionality.
+- User profile management.
+- Session-based authentication using Flask-Login.
+- Protected application routes.
+
+### Notes Management
+
+- Create, view, edit, and delete notes.
+- Private notes associated with individual users.
+- Note descriptions and content.
+- Markdown-based content formatting.
+- Syntax highlighting support through Pygments.
+
+### Administration
+
+- Administrative interface powered by Flask-Admin.
+- Custom administrative views.
+- Access-controlled administration.
+
+### Internationalization
+
+- Multi-language application interface.
+- Language selection and session-based language preferences.
+- Translation management using Flask-Babel.
+- Uzbek translation support.
+
+### Security & Validation
+
+- Server-side form validation.
+- CSRF protection using Flask-WTF.
+- Authentication and authorization.
+- User-specific data access.
+
+### Development & Testing
+
+- Modular application architecture.
+- Database migrations.
+- Automated tests with Pytest.
+- Docker support.
+- Centralized application configuration.
 
 ## Tech Stack
 
 | Component | Technology |
 | --- | --- |
-| Programming Language | Python |
+| Language | Python |
 | Web Framework | Flask |
 | Database | SQLite |
 | ORM | Flask-SQLAlchemy |
@@ -52,35 +94,125 @@ It also serves as a practical example of how FlaskForge can accelerate the initi
 | Forms & Validation | Flask-WTF |
 | Database Migrations | Flask-Migrate |
 | Admin Interface | Flask-Admin |
+| Internationalization | Flask-Babel |
+| Markdown Processing | Python-Markdown |
+| Syntax Highlighting | Pygments |
 | Testing | Pytest |
 | Project Scaffolding | FlaskForge |
+| Containerization | Docker |
+
+## Project Architecture
+
+The application follows a modular Flask architecture generated with FlaskForge.
+
+### Application Modules
+
+| Module | Responsibility |
+| --- | --- |
+| `accounts` | User authentication, registration, and profiles |
+| `main` | Main application pages |
+| `notes` | Note management, forms, models, and Markdown processing |
+
+Each application module maintains its own views, models, templates, and related functionality.
+
+### Core Components
+
+| Component | Responsibility |
+| --- | --- |
+| `config/` | Application settings and environment configuration |
+| `core/` | Shared extensions, utilities, mixins, and admin views |
+| `migrations/` | Database schema versioning |
+| `templates/` | Shared Jinja2 templates |
+| `static/` | CSS and JavaScript assets |
+| `translations/` | Application translation catalogs |
+| `tests/` | Automated application tests |
 
 ## Project Structure
 
 ```text
 flask-notes-app/
 ├── apps/
-│   ├── accounts/          # Authentication and user management
-│   └── main/              # Main application and notes
-├── config/                # Application configuration
-├── core/                  # Shared application components
-├── migrations/            # Database migration files
-├── static/                # CSS, JavaScript, and assets
-├── templates/             # Jinja2 templates
-├── tests/                 # Automated tests
-├── .env.example           # Environment variable template
-├── Dockerfile             # Docker configuration
-├── manage.py              # Application management commands
-├── requirements.txt       # Runtime dependencies
-├── requirements-dev.txt   # Development dependencies
-└── wsgi.py                # WSGI entry point
+│   ├── accounts/
+│   │   ├── templates/accounts/
+│   │   ├── admin.py
+│   │   ├── commands.py
+│   │   ├── models.py
+│   │   └── views.py
+│   │
+│   ├── main/
+│   │   ├── templates/main/
+│   │   └── views.py
+│   │
+│   └── notes/
+│       ├── services/
+│       │   └── markdown.py
+│       ├── templates/notes/
+│       ├── admin.py
+│       ├── forms.py
+│       ├── models.py
+│       └── views.py
+│
+├── config/
+│   ├── __init__.py
+│   └── settings.py
+│
+├── core/
+│   ├── admin_views.py
+│   ├── errors.py
+│   ├── extensions.py
+│   ├── mixins.py
+│   └── __init__.py
+│
+├── migrations/
+│   ├── versions/
+│   ├── env.py
+│   └── alembic.ini
+│
+├── static/
+│   ├── css/
+│   │   ├── pygments.css
+│   │   └── pygments-dark.css
+│   └── js/
+│       └── theme.js
+│
+├── templates/
+│   ├── errors/
+│   ├── partials/
+│   └── base.html
+│
+├── translations/
+│   └── uz/
+│       └── LC_MESSAGES/
+│           ├── messages.mo
+│           └── messages.po
+│
+├── tests/
+│   ├── conftest.py
+│   ├── test_accounts.py
+│   ├── test_admin.py
+│   ├── test_main.py
+│   ├── test_markdown.py
+│   └── test_notes.py
+│
+├── Dockerfile
+├── babel.cfg
+├── LICENSE
+├── manage.py
+├── messages.pot
+├── pytest.ini
+├── requirements.txt
+├── requirements-dev.txt
+└── wsgi.py
 ```
+
+> [!NOTE]
+> The `instance/` directory contains local application data, including the SQLite database. It is generated or populated at runtime and is not part of the application source structure.
 
 ## Getting Started
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+Make sure you have the following installed:
 
 - Python 3.9 or later
 - pip
@@ -99,7 +231,7 @@ cd flask-notes-app
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate the virtual environment:
 
 #### Linux / macOS
 
@@ -113,184 +245,262 @@ source .venv/bin/activate
 .venv\Scripts\activate
 ```
 
-> [!TIP]
-> Always use a virtual environment to isolate project dependencies and prevent conflicts with other Python installations.
-
 ### 3. Install Dependencies
 
-Install FlaskForge:
-
-```bash
-pip install flaskforge-cli
-```
-
-Install application dependencies:
+Install the application dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-For development and testing:
+For development and testing, install the development dependencies:
 
 ```bash
 pip install -r requirements-dev.txt
 ```
 
-> [!NOTE]
-> FlaskForge is the project scaffolding tool used to generate the initial application structure. Installing it is not necessarily required to run an already generated application if all runtime dependencies are installed.
+> [!TIP]
+> Keep your development environment isolated using a virtual environment. This prevents dependency conflicts between projects.
 
 ## Configuration
 
-Create your local environment file:
+The application uses centralized configuration through FlaskForge's settings architecture.
+
+Review `config/settings.py` to understand the available configuration options.
+
+Set a secure secret key through your environment configuration:
+
+### Linux / macOS
 
 ```bash
-cp .env.example .env
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
 ```
 
-Update the configuration in `.env` according to your environment.
+### Windows PowerShell
 
-Example:
-
-```env
-SECRET_KEY=replace-with-a-secure-random-secret
+```powershell
+$env:SECRET_KEY = "your-secure-random-secret"
 ```
 
 > [!IMPORTANT]
-> Replace the example secret with a securely generated random value before running the application.
-
-> [!WARNING]
-> Never commit your actual `.env` file or expose secret keys, database credentials, or other sensitive configuration values in your repository.
+> Always use a securely generated secret key. Never expose production credentials or commit sensitive configuration values to version control.
 
 ## Database Migrations
 
-Apply existing database migrations:
+The project uses Flask-Migrate to manage database schema changes.
+
+Apply the existing migrations:
 
 ```bash
-python manage.py db upgrade
+python manage.py migrate
 ```
 
-This synchronizes the database schema with the available migration files.
+To generate a new migration after changing your models:
+
+```bash
+python manage.py makemigrations -m "describe_your_changes"
+```
+
+Apply the new migration:
+
+```bash
+python manage.py migrate
+```
 
 > [!NOTE]
-> The command above assumes the project's management CLI exposes the `db upgrade` command through Flask-Migrate.
+> Existing migration files are included in the repository. You normally only need to run `migrate` when setting up an existing checkout.
 
 ## Running the Application
 
 Start the development server:
 
 ```bash
+python manage.py runserver
+```
+
+By default, the FlaskForge development server runs at:
+
+```text
+http://127.0.0.1:8000
+```
+
+You can also use FlaskForge's built-in `run` command:
+
+```bash
 python manage.py run
 ```
 
-Once the server starts, open:
+For administrative access, create an administrator account if you have not already done so:
 
-```text
-http://127.0.0.1:5000
+```bash
+python manage.py createsuperuser
 ```
 
-You can now register an account and start managing your personal notes.
-
 > [!TIP]
-> Use a separate development database when experimenting with schema changes or testing new features.
+> Use the development server only for local development. For production, deploy the application through a production-ready WSGI server.
 
 ## Running Tests
 
-Run the automated test suite:
+The project includes automated tests covering its main application modules.
+
+### Run the Full Test Suite
 
 ```bash
 pytest
 ```
 
-For more detailed output:
+Alternatively, use FlaskForge's test command:
+
+```bash
+python manage.py test
+```
+
+### Run Tests with Verbose Output
 
 ```bash
 pytest -v
 ```
 
-To display test coverage, if `pytest-cov` is installed:
+### Run Individual Test Modules
 
 ```bash
-pytest --cov=apps --cov-report=term-missing
+pytest tests/test_accounts.py
+pytest tests/test_admin.py
+pytest tests/test_main.py
+pytest tests/test_markdown.py
+pytest tests/test_notes.py
 ```
 
+> [!IMPORTANT]
+> FlaskForge's `python manage.py test` command runs tests with `APP_ENV=testing` and an isolated in-memory SQLite database, with CSRF and rate limits disabled for testing. This prevents the test suite from modifying your development database.
+
+## Internationalization
+
+The application uses [Flask-Babel](https://python-babel.github.io/flask-babel/) to support multiple interface languages.
+
+Translation resources are maintained in the `translations/` directory.
+
+Current translation structure:
+
+```text
+translations/
+└── uz/
+    └── LC_MESSAGES/
+        ├── messages.po
+        └── messages.mo
+```
+
+- `messages.po` contains human-readable translations.
+- `messages.mo` contains compiled translation catalogs.
+- `babel.cfg` defines the extraction configuration.
+- `messages.pot` contains the translation template.
+
+The application also supports language selection and session-based language preferences.
+
 > [!NOTE]
-> Make sure your test configuration uses an isolated test database rather than your development or production database.
+> Uzbek is currently included as a translation language. Additional languages can be introduced by adding their respective translation catalogs.
 
 ## Docker
 
 The repository includes a `Dockerfile` for containerization.
 
-If Docker is configured with a suitable build context and startup command, build the image:
+Build the Docker image:
 
 ```bash
 docker build -t flask-notes-app .
 ```
 
-Run the container:
-
-```bash
-docker run -p 5000:5000 flask-notes-app
-```
-
 > [!IMPORTANT]
-> Configure environment variables and persistent database storage appropriately before using Docker beyond local experimentation.
+> Before running the application in a container, configure the required environment variables and ensure that application data is stored persistently.
 
-## Security Considerations
+## Security
 
-The application includes several security-related components:
+Security is an important part of the application's architecture.
 
-- Flask-Login for session-based authentication.
-- Flask-WTF for CSRF protection.
-- Server-side form validation.
+The project incorporates:
+
+- Flask-Login for authentication and session management.
+- Flask-WTF for form validation and CSRF protection.
 - User-specific note access.
+- Administrative views with access-control support.
+- Centralized application configuration.
 
-Before deploying to production, consider the following:
+### Production Considerations
 
-- Use a strong, randomly generated `SECRET_KEY`.
-- Disable Flask debug mode.
+Before deploying the application to production:
+
+- Generate a strong `SECRET_KEY`.
+- Disable debug mode.
 - Use HTTPS.
 - Configure secure session cookies.
-- Validate authorization on every note-related operation.
-- Protect administrative routes.
+- Review authentication and authorization logic.
+- Protect administrative endpoints.
 - Use a production-ready WSGI server.
-- Configure database backups and persistent storage.
+- Configure database backups.
+- Keep dependencies updated.
 
 > [!CAUTION]
-> This project is intended as a learning and demonstration application. Its inclusion of security components does not automatically guarantee production readiness. Review the implementation and deployment configuration before exposing it to the public internet.
+> This project is intended for learning, experimentation, and demonstration purposes. The presence of security-related extensions does not automatically guarantee production readiness. Review the complete implementation and deployment configuration before exposing the application to the public internet.
 
 ## Built with FlaskForge
 
-This project was scaffolded using [FlaskForge](https://github.com/dvrone/flaskforge), a command-line toolkit designed to simplify and standardize Flask application development.
+[FlaskForge](https://github.com/dvrone/flaskforge) is a Django-like CLI toolkit designed to simplify Flask application development.
 
-FlaskForge helps developers bootstrap structured Flask applications without manually creating repetitive project boilerplate.
+It provides a structured foundation for Flask projects, including:
+
+- Application factory architecture.
+- Environment-specific configuration.
+- Django-style `INSTALLED_APPS`.
+- Modular application registration.
+- Flask extension integration.
+- Database migration support.
+- Automated testing infrastructure.
+- Docker configuration.
+- Built-in project management commands.
 
 ### Why FlaskForge?
 
-- **Structured Scaffolding** — Generate organized Flask project structures.
-- **Modular Architecture** — Organize application functionality into independent modules.
-- **Faster Development** — Reduce repetitive setup and configuration work.
-- **Extensible Foundation** — Build upon an existing project structure.
-- **Developer Experience** — Focus more on application logic and less on initial setup.
+Traditional Flask projects often require developers to manually configure application factories, extensions, directory structures, and development tooling.
 
-Flask Notes App demonstrates how FlaskForge can provide a practical starting point for a real Flask application.
+FlaskForge automates much of this initial setup, allowing developers to spend more time building application features.
+
+Flask Notes App demonstrates how FlaskForge can be used to bootstrap and extend a practical Flask application.
 
 **Explore FlaskForge:**
 
-[GitHub Repository](https://github.com/dvrone/flaskforge)
+[![FlaskForge](https://img.shields.io/badge/GitHub-FlaskForge-181717?logo=github)](https://github.com/dvrone/flaskforge)
+
+Repository: <https://github.com/dvrone/flaskforge>
 
 ## Contributing
 
 Contributions, suggestions, and bug reports are welcome!
 
-If you would like to improve the project:
+If you would like to contribute:
 
 1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes.
-4. Run the test suite.
-5. Submit a pull request.
+2. Create a feature branch:
 
-For significant changes, consider opening an issue first to discuss your ideas.
+   ```bash
+   git checkout -b feat/your-feature
+   ```
+
+3. Implement your changes.
+4. Run the test suite:
+
+   ```bash
+   pytest
+   ```
+
+5. Commit your changes:
+
+   ```bash
+   git commit -m "feat: add your feature"
+   ```
+
+6. Push your branch and open a Pull Request.
+
+For major changes, please open an issue first to discuss the proposed improvements.
 
 ## License
 
