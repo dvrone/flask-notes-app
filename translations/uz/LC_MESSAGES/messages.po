@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 21:40+0500\n"
+"POT-Creation-Date: 2026-12-03 22:54+0500\n"
 "PO-Revision-Date: 2026-12-03 21:40+0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uz\n"
@@ -62,13 +62,13 @@ msgstr "Hisobingiz yo'qmi?"
 #: apps/accounts/templates/accounts/login.html:37
 #: apps/accounts/templates/accounts/register.html:2
 #: apps/accounts/templates/accounts/register.html:35
-#: templates/partials/_navbar.html:66
+#: templates/partials/_navbar.html:80
 msgid "Register"
 msgstr "Ro'yxatdan o'tish"
 
 #: apps/accounts/templates/accounts/profile.html:2
 #: apps/accounts/templates/accounts/profile.html:8
-#: templates/partials/_navbar.html:44
+#: templates/partials/_navbar.html:58
 msgid "Profile"
 msgstr "Profil"
 
@@ -208,7 +208,7 @@ msgid "Preview unavailable"
 msgstr "Ko'rinish mavjud emas"
 
 #: apps/notes/templates/notes/index.html:2
-#: apps/notes/templates/notes/index.html:6 templates/partials/_navbar.html:38
+#: apps/notes/templates/notes/index.html:6 templates/partials/_navbar.html:52
 msgid "My Notes"
 msgstr "Mening eslatmalarim"
 
@@ -252,23 +252,27 @@ msgstr "Bosh sahifaga qaytish"
 msgid "Flask Notes App"
 msgstr "Flask Eslatmalar"
 
-#: templates/partials/_navbar.html:13
+#: templates/partials/_navbar.html:16
+msgid "Language"
+msgstr ""
+
+#: templates/partials/_navbar.html:27
 msgid "Toggle theme"
 msgstr "Mavzuni almashtirish"
 
-#: templates/partials/_navbar.html:22
+#: templates/partials/_navbar.html:36
 msgid "Toggle navigation"
 msgstr "Navigatsiyani ochish/yopish"
 
-#: templates/partials/_navbar.html:31
+#: templates/partials/_navbar.html:45
 msgid "Home"
 msgstr "Bosh sahifa"
 
-#: templates/partials/_navbar.html:52
+#: templates/partials/_navbar.html:66
 msgid "Logout"
 msgstr "Chiqish"
 
-#: templates/partials/_navbar.html:60
+#: templates/partials/_navbar.html:74
 msgid "Login"
 msgstr "Kirish"
 

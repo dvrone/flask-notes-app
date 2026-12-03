@@ -1,7 +1,7 @@
 from flask import (Blueprint, current_app, jsonify, redirect, render_template,
                    request, session, url_for)
 
-SUPPORTED_LANGUAGES = {"en", "uz"}
+SUPPORTED_LANGUAGES = {"en", "uz", "ru"}
 bp = Blueprint("main", __name__, template_folder="templates")
 
 

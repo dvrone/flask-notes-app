@@ -30,7 +30,7 @@ babel = Babel()
 
 
 def get_locale():
-    supported = current_app.config.get("BABEL_SUPPORTED_LOCALES", ["en", "uz"])
+    supported = current_app.config.get("BABEL_SUPPORTED_LOCALES", ["en", "uz", "ru"])
     default = current_app.config.get("BABEL_DEFAULT_LOCALE", "en")
 
     lang = session.get("lang")
