@@ -1,5 +1,6 @@
 from flask import (Blueprint, flash, jsonify, redirect, render_template,
                    request, url_for)
+from flask_babel import _
 from flask_login import current_user, login_required
 
 from core.extensions import db
@@ -56,10 +57,10 @@ def create():
         db.session.add(note)
         db.session.commit()
 
-        flash("Note created successfully.", "success")
+        flash(_("Note created successfully."), "success")
         return redirect(url_for("notes.index"))
 
-    return render_template("notes/form.html", form=form, title="Create Note")
+    return render_template("notes/form.html", form=form, title=_("Create Note"))
 
 
 @bp.route("/<int:note_id>/edit", methods=["GET", "POST"])
@@ -76,10 +77,10 @@ def edit(note_id):
         form.populate_obj(note)
         db.session.commit()
 
-        flash("Note updated successfully.", "success")
+        flash(_("Note updated successfully."), "success")
         return redirect(url_for("notes.index"))
 
-    return render_template("notes/form.html", form=form, title="Edit Note")
+    return render_template("notes/form.html", form=form, title=_("Edit Note"))
 
 
 @bp.post("/<int:note_id>/delete")
@@ -93,7 +94,7 @@ def delete(note_id):
     db.session.delete(note)
     db.session.commit()
 
-    flash("Note deleted successfully.", "success")
+    flash(_("Note deleted successfully."), "success")
     return redirect(url_for("notes.index"))
 
 
@@ -104,10 +105,10 @@ def preview():
     content = data.get("content", "")
 
     if not isinstance(content, str):
-        return jsonify({"error": "Invalid content"}), 400
+        return jsonify({"error": _("Invalid content")}), 400
 
     if len(content) > 100_000:
-        return jsonify({"error": "Content is too long"}), 413
+        return jsonify({"error": _("Content is too long")}), 413
 
     html = render_markdown(content)
 

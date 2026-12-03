@@ -1,3 +1,4 @@
+from flask_babel import lazy_gettext as _l
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField
 from wtforms.validators import DataRequired, Length
@@ -5,11 +6,14 @@ from wtforms.validators import DataRequired, Length
 
 class NoteForm(FlaskForm):
     title = StringField(
-        "Title",
-        validators=[DataRequired(), Length(max=120)],
+        _l("Title"),
+        validators=[DataRequired()],
     )
-    description = StringField("Description", validators=[Length(max=255)])
+    description = StringField(
+        _l("Description"),
+        validators=[Length(max=255)],
+    )
     content = TextAreaField(
-        "Content",
+        _l("Content"),
         validators=[DataRequired()],
     )

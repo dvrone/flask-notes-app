@@ -1,0 +1,274 @@
+# Uzbek translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-03 21:40+0500\n"
+"PO-Revision-Date: 2026-12-03 21:40+0500\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: uz\n"
+"Language-Team: uz <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: apps/accounts/views.py:40
+msgid "Email is already registered."
+msgstr "Elektron pochta allaqachon ro'yxatdan o'tgan."
+
+#: apps/accounts/views.py:47
+msgid "Welcome! Your account has been created."
+msgstr "Xush kelibsiz! Hisobingiz yaratildi."
+
+#: apps/accounts/views.py:61
+msgid "Welcome back!"
+msgstr "Qaytganingiz bilan!"
+
+#: apps/accounts/views.py:63
+msgid "Invalid email or password."
+msgstr "Elektron pochta yoki parol noto'g'ri."
+
+#: apps/accounts/views.py:71
+msgid "You have been logged out."
+msgstr "Tizimdan chiqdingiz."
+
+#: apps/accounts/templates/accounts/login.html:2
+#: apps/accounts/templates/accounts/login.html:6
+#: apps/accounts/templates/accounts/login.html:33
+#: apps/accounts/templates/accounts/register.html:39
+msgid "Log in"
+msgstr "Kirish"
+
+#: apps/accounts/templates/accounts/login.html:17
+#: apps/accounts/templates/accounts/profile.html:13
+#: apps/accounts/templates/accounts/register.html:17
+msgid "Email address"
+msgstr "Elektron pochta manzili"
+
+#: apps/accounts/templates/accounts/login.html:29
+msgid "Password"
+msgstr "Parol"
+
+#: apps/accounts/templates/accounts/login.html:36
+msgid "Don't have an account?"
+msgstr "Hisobingiz yo'qmi?"
+
+#: apps/accounts/templates/accounts/login.html:37
+#: apps/accounts/templates/accounts/register.html:2
+#: apps/accounts/templates/accounts/register.html:35
+#: templates/partials/_navbar.html:66
+msgid "Register"
+msgstr "Ro'yxatdan o'tish"
+
+#: apps/accounts/templates/accounts/profile.html:2
+#: apps/accounts/templates/accounts/profile.html:8
+#: templates/partials/_navbar.html:44
+msgid "Profile"
+msgstr "Profil"
+
+#: apps/accounts/templates/accounts/profile.html:20
+msgid "Administrator"
+msgstr "Administrator"
+
+#: apps/accounts/templates/accounts/profile.html:28
+msgid "Log out"
+msgstr "Chiqish"
+
+#: apps/accounts/templates/accounts/register.html:6
+msgid "Create account"
+msgstr "Hisob yaratish"
+
+#: apps/accounts/templates/accounts/register.html:30
+msgid "Password (min. 8 characters)"
+msgstr "Parol (kamida 8 ta belgi)"
+
+#: apps/accounts/templates/accounts/register.html:38
+msgid "Already have an account?"
+msgstr "Hisobingiz bormi?"
+
+#: apps/notes/forms.py:9
+msgid "Title"
+msgstr "Sarlavha"
+
+#: apps/notes/forms.py:13
+msgid "Description"
+msgstr "Tavsif"
+
+#: apps/notes/forms.py:17
+msgid "Content"
+msgstr "Matn"
+
+#: apps/notes/views.py:60
+msgid "Note created successfully."
+msgstr "Eslatma muvaffaqiyatli yaratildi."
+
+#: apps/notes/views.py:63
+msgid "Create Note"
+msgstr "Eslatma yaratish"
+
+#: apps/notes/views.py:80
+msgid "Note updated successfully."
+msgstr "Eslatma muvaffaqiyatli yangilandi."
+
+#: apps/notes/views.py:83
+msgid "Edit Note"
+msgstr "Eslatmani tahrirlash"
+
+#: apps/notes/views.py:97
+msgid "Note deleted successfully."
+msgstr "Eslatma muvaffaqiyatli o'chirildi."
+
+#: apps/notes/views.py:108
+msgid "Invalid content"
+msgstr "Noto'g'ri matn"
+
+#: apps/notes/views.py:111
+msgid "Content is too long"
+msgstr "Matn juda uzun"
+
+#: apps/notes/templates/notes/detail.html:9
+#, python-format
+msgid "Created %(date)s"
+msgstr "Yaratilgan sana: %(date)s"
+
+#: apps/notes/templates/notes/detail.html:16
+#: apps/notes/templates/notes/index.html:45
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#: apps/notes/templates/notes/detail.html:20
+msgid "Back"
+msgstr "Orqaga"
+
+#: apps/notes/templates/notes/form.html:56
+msgid "Write your notes using Markdown and LaTeX."
+msgstr "Eslatmalaringizni Markdown va LaTeX yordamida yozing."
+
+#: apps/notes/templates/notes/form.html:65
+msgid "Enter note title..."
+msgstr "Eslatma sarlavhasini kiriting..."
+
+#: apps/notes/templates/notes/form.html:77
+msgid "Write a short description about your note..."
+msgstr "Eslatma haqida qisqacha tavsif yozing..."
+
+#: apps/notes/templates/notes/form.html:82
+msgid "Briefly describe what this note is about."
+msgstr "Ushbu eslatma nima haqidaligini qisqacha yozing."
+
+#: apps/notes/templates/notes/form.html:88
+msgid "Markdown Editor"
+msgstr "Markdown muharriri"
+
+#: apps/notes/templates/notes/form.html:89
+msgid "Write here"
+msgstr "Bu yerga yozing"
+
+#: apps/notes/templates/notes/form.html:94
+msgid "Write your Markdown here..."
+msgstr "Markdown matnini shu yerga yozing..."
+
+#: apps/notes/templates/notes/form.html:103
+msgid "Live Preview"
+msgstr "Jonli ko'rinish"
+
+#: apps/notes/templates/notes/form.html:104
+#: apps/notes/templates/notes/form.html:184
+msgid "Waiting..."
+msgstr "Kutilmoqda..."
+
+#: apps/notes/templates/notes/form.html:108
+msgid "Your formatted note will appear here."
+msgstr "Formatlangan eslatmangiz shu yerda ko'rinadi."
+
+#: apps/notes/templates/notes/form.html:117
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#: apps/notes/templates/notes/form.html:121
+msgid "Save Note"
+msgstr "Eslatmani saqlash"
+
+#: apps/notes/templates/notes/form.html:138
+msgid "Rendering..."
+msgstr "Shakllantirilmoqda..."
+
+#: apps/notes/templates/notes/form.html:175
+msgid "Preview updated"
+msgstr "Ko'rinish yangilandi"
+
+#: apps/notes/templates/notes/form.html:177
+msgid "Preview unavailable"
+msgstr "Ko'rinish mavjud emas"
+
+#: apps/notes/templates/notes/index.html:2
+#: apps/notes/templates/notes/index.html:6 templates/partials/_navbar.html:38
+msgid "My Notes"
+msgstr "Mening eslatmalarim"
+
+#: apps/notes/templates/notes/index.html:7
+msgid "Manage your personal notes."
+msgstr "Shaxsiy eslatmalaringizni boshqaring."
+
+#: apps/notes/templates/notes/index.html:11
+msgid "New Note"
+msgstr "Yangi eslatma"
+
+#: apps/notes/templates/notes/index.html:27
+msgid "No description provided."
+msgstr "Tavsif kiritilmagan."
+
+#: apps/notes/templates/notes/index.html:40
+msgid "Read"
+msgstr "O'qish"
+
+#: apps/notes/templates/notes/index.html:51
+msgid "Delete"
+msgstr "O'chirish"
+
+#: apps/notes/templates/notes/index.html:65
+msgid "No notes yet"
+msgstr "Hali eslatmalar yo'q"
+
+#: apps/notes/templates/notes/index.html:66
+msgid "Start by creating your first note."
+msgstr "Birinchi eslatmangizni yaratishdan boshlang."
+
+#: apps/notes/templates/notes/index.html:69
+msgid "Create your first note"
+msgstr "Birinchi eslatmangizni yarating"
+
+#: templates/errors/error.html:13
+msgid "Back to Home"
+msgstr "Bosh sahifaga qaytish"
+
+#: templates/partials/_navbar.html:5
+msgid "Flask Notes App"
+msgstr "Flask Eslatmalar"
+
+#: templates/partials/_navbar.html:13
+msgid "Toggle theme"
+msgstr "Mavzuni almashtirish"
+
+#: templates/partials/_navbar.html:22
+msgid "Toggle navigation"
+msgstr "Navigatsiyani ochish/yopish"
+
+#: templates/partials/_navbar.html:31
+msgid "Home"
+msgstr "Bosh sahifa"
+
+#: templates/partials/_navbar.html:52
+msgid "Logout"
+msgstr "Chiqish"
+
+#: templates/partials/_navbar.html:60
+msgid "Login"
+msgstr "Kirish"
+

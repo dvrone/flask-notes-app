@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Register{% endblock %}
+{% block title %}{{ _("Register") }}{% endblock %}
 {% block content %}
     <div class="row justify-content-center">
         <div class="col-12 col-md-6 col-lg-4">
-            <h2 class="text-center mb-4">Create account</h2>
+            <h2 class="text-center mb-4">{{ _("Create account") }}</h2>
             <form method="post">
                 {% include "accounts/_csrf.html" %}
                 <div class="input-group mb-3">
@@ -14,7 +14,7 @@
                            class="form-control form-control-lg"
                            name="email"
                            id="email"
-                           placeholder="Email address"
+                           placeholder="{{ _('Email address') }}"
                            autocomplete="email"
                            autofocus
                            required>
@@ -27,16 +27,16 @@
                            class="form-control form-control-lg"
                            name="password"
                            id="password"
-                           placeholder="Password (min. 8 characters)"
+                           placeholder="{{ _('Password (min. 8 characters)') }}"
                            autocomplete="new-password"
                            minlength="8"
                            required>
                 </div>
-                <button type="submit" class="btn btn-primary btn-lg w-100">Register</button>
+                <button type="submit" class="btn btn-primary btn-lg w-100">{{ _("Register") }}</button>
             </form>
             <p class="text-center mt-3 mb-0">
-                Already have an account?
-                <a href="{{ url_for('accounts.login') }}">Log in</a>
+                {{ _("Already have an account?") }}
+                <a href="{{ url_for('accounts.login') }}">{{ _("Log in") }}</a>
             </p>
         </div>
     </div>

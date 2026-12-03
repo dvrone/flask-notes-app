@@ -1,4 +1,5 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask_babel import _
 from flask_login import current_user, login_required, login_user, logout_user
 
 from core.extensions import db
@@ -36,14 +37,14 @@ def register():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         if _find_user(email):
-            flash("Email is already registered.", "danger")
+            flash(_("Email is already registered."), "danger")
             return render_template("accounts/register.html")
         user = User(email=email)
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
         login_user(user)
-        flash("Welcome! Your account has been created.", "success")
+        flash(_("Welcome! Your account has been created."), "success")
         return redirect(_safe_next(request.args.get("next")))
     return render_template("accounts/register.html")
 
@@ -57,9 +58,9 @@ def login():
         user = _find_user(email)
         if user and user.check_password(request.form.get("password", "")):
             login_user(user)
-            flash("Welcome back!", "success")
+            flash(_("Welcome back!"), "success")
             return redirect(_safe_next(request.args.get("next")))
-        flash("Invalid email or password.", "danger")
+        flash(_("Invalid email or password."), "danger")
     return render_template("accounts/login.html")
 
 
@@ -67,7 +68,7 @@ def login():
 @login_required
 def logout():
     logout_user()
-    flash("You have been logged out.", "success")
+    flash(_("You have been logged out."), "success")
     return redirect(url_for("accounts.login"))
 
 

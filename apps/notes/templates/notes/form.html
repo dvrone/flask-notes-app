@@ -53,7 +53,7 @@
 {% block content %}
     <div class="mb-4">
         <h2>{{ title }}</h2>
-        <p class="text-muted">Write your notes using Markdown and LaTeX.</p>
+        <p class="text-muted">{{ _("Write your notes using Markdown and LaTeX.") }}</p>
     </div>
     <form method="post">
         {{ form.hidden_tag() }}
@@ -62,7 +62,7 @@
             {{ form.title.label(class="form-label") }}
             {{ form.title(
                 class="form-control",
-                placeholder="Enter note title..."
+                placeholder=_("Enter note title...")
             ) }}
             {% for error in form.title.errors %}
                 <div class="text-danger small mt-1">{{ error }}</div>
@@ -74,24 +74,24 @@
             {{ form.description(
                 class="form-control",
                 rows="3",
-                placeholder="Write a short description about your note..."
+                placeholder=_("Write a short description about your note...")
             ) }}
             {% for error in form.description.errors %}
                 <div class="text-danger small mt-1">{{ error }}</div>
             {% endfor %}
-            <div class="form-text">Briefly describe what this note is about.</div>
+            <div class="form-text">{{ _("Briefly describe what this note is about.") }}</div>
         </div>
         <!-- Markdown Editor and Preview -->
         <div class="row g-4">
             <div class="col-12 col-lg-6">
                 <div class="d-flex justify-content-between mb-2">
-                    <label for="content" class="form-label mb-0">Markdown Editor</label>
-                    <span class="text-muted small">Write here</span>
+                    <label for="content" class="form-label mb-0">{{ _("Markdown Editor") }}</label>
+                    <span class="text-muted small">{{ _("Write here") }}</span>
                 </div>
                 {{ form.content(
                     id="content",
                     class="form-control editor-textarea",
-                    placeholder="Write your Markdown here...",
+                    placeholder=_("Write your Markdown here..."),
                     rows="18"
                 ) }}
                 {% for error in form.content.errors %}
@@ -100,12 +100,12 @@
             </div>
             <div class="col-12 col-lg-6">
                 <div class="d-flex justify-content-between mb-2">
-                    <label class="form-label mb-0">Live Preview</label>
-                    <span id="preview-status" class="text-muted small" aria-live="polite">Waiting...</span>
+                    <label class="form-label mb-0">{{ _("Live Preview") }}</label>
+                    <span id="preview-status" class="text-muted small" aria-live="polite">{{ _("Waiting...") }}</span>
                 </div>
                 <div class="card">
                     <div id="markdown-preview" class="card-body preview-content">
-                        <p class="text-muted">Your formatted note will appear here.</p>
+                        <p class="text-muted">{{ _("Your formatted note will appear here.") }}</p>
                     </div>
                 </div>
             </div>
@@ -114,11 +114,11 @@
         <div class="d-flex justify-content-between mt-4">
             <a href="{{ url_for('notes.index') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left me-1"></i>
-                Cancel
+                {{ _("Cancel") }}
             </a>
             <button type="submit" class="btn btn-primary">
                 <i class="bi bi-check-lg me-1"></i>
-                Save Note
+                {{ _("Save Note") }}
             </button>
         </div>
     </form>
@@ -135,7 +135,7 @@
             let debounceTimer;
 
             async function updatePreview() {
-                status.textContent = "Rendering...";
+                status.textContent = {{ _("Rendering...") | tojson }};
 
                 try {
                     const response = await fetch(
@@ -172,16 +172,16 @@
                         });
                     }
 
-                    status.textContent = "Preview updated";
+                    status.textContent = {{ _("Preview updated") | tojson }};
                 } catch (error) {
-                    status.textContent = "Preview unavailable";
+                    status.textContent = {{ _("Preview unavailable") | tojson }};
                     console.error(error);
                 }
             }
 
             editor.addEventListener("input", () => {
                 clearTimeout(debounceTimer);
-                status.textContent = "Waiting...";
+                status.textContent = {{ _("Waiting...") | tojson }};
                 debounceTimer = setTimeout(updatePreview, 400);
             });
 
