@@ -6,7 +6,8 @@
     "migrate",
     "login",
     "wtf",
-    "admin"
+    "admin",
+    "babel"
   ],
   "apps": [
     "apps.main",

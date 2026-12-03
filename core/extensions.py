@@ -15,6 +15,7 @@ from flask_wtf.csrf import CSRFProtect
 
 from .admin_views import SecureAdminIndexView
 
+from flask_babel import Babel
 # forge:imports
 
 
@@ -23,6 +24,7 @@ migrate = Migrate()
 login_manager = LoginManager()
 csrf = CSRFProtect()
 admin = Admin(name="Admin", index_view=SecureAdminIndexView())
+babel = Babel()
 # forge:instances
 
 
@@ -35,4 +37,5 @@ def init_extensions(app):
     login_manager.login_message_category = "warning"
     csrf.init_app(app)
     admin.init_app(app)
+    babel.init_app(app)
     # forge:init
