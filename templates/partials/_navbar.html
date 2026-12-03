@@ -4,8 +4,22 @@
             <i class="bi bi-journal-text me-2"></i>
             {{ _("Flask Notes App") }}
         </a>
-        <!-- Right-hand controls: theme toggle stays visible on every screen size -->
+        <!-- Right-hand controls: theme toggle and language switcher stay visible on every screen size -->
         <div class="d-flex align-items-center order-lg-last ms-auto ms-lg-0">
+            <form method="post"
+                  action="{{ url_for('main.set_language') }}"
+                  class="d-flex align-items-center me-2 me-lg-0 ms-lg-2">
+                {% include "accounts/_csrf.html" %}
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <select name="lang"
+                        class="form-select form-select-sm"
+                        aria-label="{{ _('Language') }}"
+                        onchange="this.form.submit()">
+                    {% set current_lang = session.get('lang') or config.BABEL_DEFAULT_LOCALE %}
+                    <option value="uz" {% if current_lang == 'uz' %}selected{% endif %}>UZ</option>
+                    <option value="en" {% if current_lang == 'en' %}selected{% endif %}>EN</option>
+                </select>
+            </form>
             <button class="btn btn-outline-light btn-sm me-2 me-lg-0 ms-lg-2"
                     type="button"
                     data-theme-toggle

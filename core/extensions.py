@@ -7,6 +7,7 @@ They live here (not inside create_app) so any module can do
 please keep those comments.
 """
 
+from flask import current_app, request, session
 from flask_admin import Admin
 from flask_babel import Babel
 from flask_login import LoginManager
@@ -28,6 +29,17 @@ babel = Babel()
 # forge:instances
 
 
+def get_locale():
+    supported = current_app.config.get("BABEL_SUPPORTED_LOCALES", ["en", "uz"])
+    default = current_app.config.get("BABEL_DEFAULT_LOCALE", "en")
+
+    lang = session.get("lang")
+    if lang in supported:
+        return lang
+
+    return request.accept_languages.best_match(supported) or default
+
+
 def init_extensions(app):
     """Bind every extension to the application (called by create_app)."""
     db.init_app(app)
@@ -37,5 +49,6 @@ def init_extensions(app):
     login_manager.login_message_category = "warning"
     csrf.init_app(app)
     admin.init_app(app)
-    babel.init_app(app)
+    babel.init_app(app, locale_selector=get_locale)
+    app.jinja_env.globals["get_locale"] = get_locale
     # forge:init

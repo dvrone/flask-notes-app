@@ -31,6 +31,8 @@ class BaseConfig:
 
     # Flask-Babel
     BABEL_DEFAULT_LOCALE = os.getenv("BABEL_DEFAULT_LOCALE", "en")
+    BABEL_SUPPORTED_LOCALES = ["en", "uz"]
+    BABEL_TRANSLATION_DIRECTORIES = str(BASE_DIR / "translations")
     BABEL_DEFAULT_TIMEZONE = "UTC"
 
     # forge:settings
