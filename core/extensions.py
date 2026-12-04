@@ -24,13 +24,19 @@ db = SQLAlchemy()
 migrate = Migrate()
 login_manager = LoginManager()
 csrf = CSRFProtect()
-admin = Admin(name="Admin", index_view=SecureAdminIndexView())
+admin = Admin(
+    name="Flask Notes",
+    index_view=SecureAdminIndexView(),
+)
 babel = Babel()
 # forge:instances
 
 
 def get_locale():
-    supported = current_app.config.get("BABEL_SUPPORTED_LOCALES", ["en", "uz", "ru"])
+    supported = current_app.config.get(
+        "BABEL_SUPPORTED_LOCALES",
+        ["en", "uz", "ru"],
+    )
     default = current_app.config.get("BABEL_DEFAULT_LOCALE", "en")
 
     lang = session.get("lang")
